@@ -1,0 +1,9 @@
+# Your papers and reports stay out of git
+.readback/
+*.pdf
+!docs/ReadBack-TechReport.pdf
+*.zip
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store

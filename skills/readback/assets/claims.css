@@ -1,0 +1,72 @@
+#overview .claim-paths{margin:20px auto 0;max-width:1060px}
+#overview .claim-tools,#overview .claim-modes,#overview .claim-head,#overview .claim-crops{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#overview .claim-head{justify-content:space-between;margin:0}
+#overview .claim-modes{padding:3px;gap:0;border-radius:10px;background:#e9ede8}
+#overview .claim-modes button,#overview .claim-opt{padding:7px 14px;font-size:15px;font-weight:530;line-height:1.4;min-height:40px;border-radius:8px}
+#overview .claim-modes button[aria-pressed=true]{color:white;background:var(--ink)}
+#overview .claim-opt{border:1px solid var(--line);color:var(--pine)}
+#overview .claim-opt:hover,#overview .claim-opt[aria-pressed=true]{border-color:var(--pine);background:var(--mint)}
+#overview .claim-intro{margin:14px 0 22px}
+#overview .claim-caption,#overview .claim-name{font-size:14px;line-height:1.5;color:var(--faint);margin-bottom:12px}
+#overview .claim-pair,#overview .claim-sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,36px)}
+#overview .claim-pair.solo{max-width:700px;margin:auto;grid-template-columns:minmax(0,1fr)}
+#overview .claim-track{--branch:var(--pine);--tint:var(--mint);border-top:2px solid var(--branch);margin-bottom:16px}
+#overview .claim-track.peer{--branch:#436187;--tint:#e7edf5}
+#overview .claim-track h2{margin:10px 0 6px;color:var(--branch)}
+#overview .claim-track h2 span{font-size:15px;font-weight:500}
+#overview .claim-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;height:3em}
+#overview .claim-branch{position:relative;padding-left:20px}
+#overview .claim-branch::before{content:"";position:absolute;left:5px;top:15px;height:100%;border-left:2px solid var(--branch)}
+#overview .claim-branch h3{display:flex;align-items:center;line-height:30px;min-height:30px;margin:0;color:var(--branch);font-size:14px}
+#overview .claim-branch h3::before{content:"";width:12px;height:12px;border-radius:100%;position:absolute;left:0;background:var(--branch)}
+#overview .claim-leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;padding-bottom:10px}
+#overview .claim-node{display:block;position:relative;border:1px solid var(--line);border-radius:9px;padding:9px 12px 12px;margin-top:17px;background:white}
+#overview .claim-node:only-child{grid-column:1/-1}
+#overview .claim-node::before{content:"";position:absolute;left:-17px;top:-15px;width:calc(50% + 17px);height:14px;border-top:2px solid var(--branch);border-right:2px solid var(--branch);border-top-right-radius:9px}
+#overview .claim-node:nth-child(even)::before{left:calc(-50% - 10px);width:calc(100% + 10px)}
+#overview .claim-node.gap::before{border-color:var(--rust);border-style:dashed dashed none none}
+#overview .claim-node.gap{border-color:#e5c7b6}
+#overview .claim-node[aria-pressed=true],#overview .claim-node:hover{border-color:var(--branch);box-shadow:0 0 0 1px var(--branch);background:var(--tint)}
+#overview .claim-node.gap[aria-pressed=true],#overview .claim-node.gap:hover,#overview .gaps .claim-node.gap{background:var(--salmon);border-color:var(--rust);box-shadow:0 0 0 1px var(--rust)}
+#overview .claim-copy{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.45}
+#overview .claim-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--branch);font-size:13px;margin-bottom:4px}
+#overview .gap .claim-meta{color:var(--rust)}
+#overview .flow .claim-node:not(.gap)::after{content:"";position:absolute;width:6px;height:6px;background:var(--branch);border-radius:100%;top:-17px;left:0;animation:rb-branch 2.8s ease-in-out infinite}
+@keyframes rb-branch{0%{opacity:0}15%{opacity:1}65%{left:calc(50% - 2px);top:-17px}83%{opacity:1}100%{opacity:0;left:calc(50% - 2px);top:-3px}}
+#overview .claim-detail{margin:20px 0;background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,3vw,24px);scroll-margin:14px}
+#overview .claim-detail .claim-head h3{margin:0}
+#overview .claim-home{font-size:15px;color:var(--pine);margin-top:12px;min-height:44px}
+#overview .claim-detail blockquote{white-space:pre-line}
+@media(max-width:870px){
+ #overview .claim-leaves{grid-template-columns:minmax(0,1fr)}
+ #overview .claim-node:nth-child(even)::before{left:-17px;width:calc(50% + 17px)}
+ #overview .claim-sections{display:block}
+}
+@media(max-width:560px){
+ #overview .claim-branch{padding-left:11px}
+ #overview .claim-branch h3{font-size:13px;line-height:18px}
+ #overview .claim-branch h3::before{width:7px;height:7px}
+ #overview .claim-branch::before{left:3px;border-width:1px}
+ #overview .claim-node::before,#overview .claim-node:nth-child(even)::before{left:-10px;width:calc(50% + 10px)}
+ #overview .claim-meta{font-size:12px;gap:2px}
+ #overview .claim-copy{font-size:14px;-webkit-line-clamp:4}
+ #overview .claim-node{padding:6px 7px 8px}
+ #overview .claim-track h2{display:block;font-size:16px}
+ #overview .claim-track h2 span{display:block;font-size:14px}
+ #overview .claim-modes button,#overview .claim-opt{padding:6px 9px;font-size:14px}
+ #overview .claim-name{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){#overview #rb-claim-flow,#overview .flow .claim-node::after{display:none}}
+@media print{#overview .claim-home,#overview .claim-tools .claim-opt,#overview .claim-modes button[aria-pressed=false],#overview .flow .claim-node::after{display:none}#overview .claim-node{break-inside:avoid}}
+
+#overview .claim-branch:last-child::before{height:19px}
+#overview .claim-rail{display:none;position:absolute;top:-15px;bottom:-5px;left:-16px;border-left:2px solid var(--branch)}
+#overview .claim-branch:last-child .claim-node:nth-child(odd):has(+ .claim-node + .claim-node) .claim-rail{display:block}
+#overview .claim-node[aria-pressed=true]{outline:2px solid var(--branch);outline-offset:2px}
+#overview .claim-node:focus-visible{outline:3px solid #2066be;outline-offset:3px}
+@media(max-width:870px){
+ #overview .claim-branch:last-child .claim-node:not(:last-child) .claim-rail{display:block}
+}
+@media(max-width:560px){
+ #overview .claim-rail{left:-9px;border-width:1px}
+}

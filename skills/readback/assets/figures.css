@@ -1,0 +1,56 @@
+#overview .figGuide{margin:10px 0 24px;color:var(--faint)}
+#overview .figGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,48px);row-gap:20px;align-items:start}
+#overview .figGrid.figSolo{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#overview .figPane,#overview .figDetails{min-width:0;border-top:1px solid var(--line);padding-top:15px}
+#overview .figMeta,#overview .figRef{color:var(--faint);font-size:14px;line-height:1.55}
+#overview .figMast,#overview .figInfo{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#overview .figMast b{font-size:15px;color:var(--pine)}
+#overview .figTitle{font:600 clamp(17px,1.6vw,20px)/1.35 var(--serif);height:2.7em;margin:10px 0 16px;display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+#overview .figNav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin-bottom:12px}
+#overview .figNav button,#overview .figPick{min-height:44px;border:1px solid var(--line);background:white;border-radius:9px;line-height:1.3}
+#overview .figPick{padding:6px 10px;margin:0;font-weight:550}
+#overview .figNav button{font:24px/1 var(--sans);text-align:center;color:var(--pine)}
+#overview .figNav button[aria-disabled=true]{cursor:default;color:var(--faint);opacity:.52}
+#overview .figNav button[aria-disabled=false]:hover,#overview .figPick:hover{border-color:var(--pine);background:var(--mint)}
+#overview .figFrame{display:grid;place-items:center;position:relative;width:100%;aspect-ratio:1.53;background:white;box-shadow:0 0 0 1px var(--line),0 3px 12px #102e2510;border-radius:4px}
+#overview .figZoom{position:absolute;inset:0;display:block;cursor:zoom-in;border-radius:4px}
+#overview .figZoom img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px}
+#overview .figZoom span{position:absolute;right:7px;bottom:7px;display:grid;place-items:center;width:30px;height:30px;background:white;border-radius:50%;box-shadow:0 0 0 1px var(--line);color:var(--pine);font-size:17px}
+#overview .figZoom:hover{box-shadow:0 0 0 2px var(--pine)}
+#overview .figZoom:hover span{color:white;background:var(--pine)}
+#overview .figInfo{font-variant-numeric:tabular-nums;margin-top:6px}
+#overview .figOrder{margin:0;padding:6px 2px;width:auto;color:var(--faint);border-color:transparent;font-size:14px;min-height:38px}
+#overview .figOrder:hover{color:var(--pine)}
+#overview .figSub{font:600 17px/1.4 var(--sans);margin:0 0 6px}
+#overview .figCaption{font:17px/1.58 var(--serif);margin:12px 0 26px}
+#overview .figClaim{border-top:1px solid var(--line);padding:14px 0 16px}
+#overview .figLabel{font-weight:550}
+#overview .figChecks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 5px}
+#overview .figChecks b{display:block;font-size:15px}
+#overview .figClaim summary{border:0;min-height:42px;padding:9px 0 5px;font-size:15px;color:var(--pine)}
+#overview .figClaim blockquote{font-size:16px}
+@media(max-width:760px){
+ #overview .figGrid.figSolo{grid-template-columns:minmax(0,1fr)}
+ #overview .figGrid{column-gap:14px;row-gap:12px}
+ #overview .figGuide{font-size:14px;margin:9px 0 16px}
+ #overview .figDetails{grid-column:1/-1}
+ #overview .figPane{padding-top:12px}
+ #overview .figGrid:not(.figSolo) .figMast{display:block}
+ #overview .figGrid:not(.figSolo) .figMast .figMeta{display:block;font-size:13px}
+ #overview .figGrid:not(.figSolo) .figTitle{font-size:16px;height:4.05em;-webkit-line-clamp:3}
+ #overview .figGrid:not(.figSolo) .figInfo{flex-wrap:wrap;gap:0}
+ #overview .figFrame{aspect-ratio:1.2}
+}
+@media(max-width:590px){
+ #overview .figGrid:not(.figSolo) .figNav{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #overview .figGrid:not(.figSolo) .figPick{grid-column:1/-1;grid-row:1;font-size:14px;padding:5px 2px}
+ #overview .figGrid:not(.figSolo) .figNav button{min-height:38px}
+ #overview .figGrid:not(.figSolo) .figZoom span{width:22px;height:22px;bottom:3px;right:3px;font-size:14px}
+ #overview .figGrid:not(.figSolo) .figOrder{width:100%;font-size:13px;padding:4px 0}
+}
+@media print{
+ #overview .figNav button,#overview .figOrder,#overview .figZoom span{display:none}
+ #overview .figNav{display:block}
+ #overview .figTitle{display:block;height:auto}
+ #overview .figPane,#overview .figClaim{break-inside:avoid}
+}

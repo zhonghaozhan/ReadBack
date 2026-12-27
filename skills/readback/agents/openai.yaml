@@ -1,0 +1,5 @@
+interface:
+  display_name: "ReadBack"
+  short_description: "Find what three skims missed on the paper’s pages"
+  brand_color: "#086557"
+  default_prompt: "Use $readback on my draft PDF. Show which contributions all three skims missed and where they appear in the paper. Keep the HTML report private."

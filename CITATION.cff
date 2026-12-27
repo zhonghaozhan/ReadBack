@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use ReadBack or its blind skim-attrition protocol in your research, please cite the technical report below."
+title: "ReadBack: How Much of Your Paper Survives a Skim? Measuring Contribution Attrition in Scientific Writing via Blind Skim Summaries"
+type: software
+version: "0.4.0"
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/zhonghaozhan/ReadBack"
+authors:
+  - family-names: "Zhan"
+    given-names: "Zhonghao"
+    affiliation: "Imperial College London; University of Oxford"
+keywords:
+  - scientific communication
+  - peer review
+  - contribution attrition
+  - document comprehension
+  - large language models
+preferred-citation:
+  type: report
+  title: "ReadBack: How Much of Your Paper Survives a Skim? Measuring Contribution Attrition in Scientific Writing via Blind Skim Summaries"
+  authors:
+    - family-names: "Zhan"
+      given-names: "Zhonghao"
+      affiliation: "Imperial College London; University of Oxford"
+  year: 2026
+  month: 12
+  institution:
+    name: "Imperial College London; University of Oxford"
+  url: "https://github.com/zhonghaozhan/ReadBack"

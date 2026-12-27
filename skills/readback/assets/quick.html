@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadBack · Quick</title>
+<style>
+:root{--ink:#182e2b;--muted:#506661;--paper:#fcfcf9;--line:#dce3de;--green:#086254;--serif:Georgia,"Songti SC",serif;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,h3,p,blockquote{margin:0}button,select,textarea{font:inherit;color:inherit}
+body{max-width:1240px;margin:auto;padding:0 5% 44px}button,summary,select{cursor:pointer}button,select{border:1px solid var(--line);padding:.46em .85em;border-radius:7px;background:#fff;font-weight:550;font-size:14px}
+button:hover,summary:hover{color:var(--green);border-color:var(--green)}:focus-visible{outline:3px solid #227fc4;outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{color:white;background:#02453a}
+header,.row,.brand,.options,.stat,.between{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header,.between,.stat{justify-content:space-between}header{padding:17px 0;border-bottom:1px solid var(--line)}
+.brand{font:bold 25px var(--serif);letter-spacing:-1px}.brand svg{color:var(--green);width:31px;height:31px}
+small,.muted,footer,summary,.hint{color:var(--muted);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
+.kicker{font:600 13px/1.5 ui-monospace,monospace;color:var(--green);letter-spacing:.025em}
+#intro{margin:22px 0 24px}h1{font:500 clamp(25px,2.9vw,38px)/1.18 var(--serif);letter-spacing:-.026em;max-width:36em;text-wrap:balance;margin-top:7px}
+h2{font-size:21px;letter-spacing:-.025em;line-height:1.35}h3{font-size:17px;line-height:1.4}h1,h2,h3,p,blockquote,small,section{overflow-wrap:anywhere;min-width:0}
+#dashboard{display:grid;grid-template-columns:minmax(200px,1fr) 1.28fr 1.8fr;align-items:center;border-block:1px solid #bbd1c7;background:#eef5ee;padding:20px 24px;gap:24px}
+#grade{border-right:1px solid #bfd4c9}.big{font:500 68px/1.05 var(--serif);letter-spacing:-.055em;color:var(--green)}.denom{font-size:20px;color:var(--muted);margin:0 8px;white-space:nowrap}
+#grade button{padding:4px 8px;font-size:13px;border:1px solid #b7cdc4}
+.meter{height:5px;display:flex;margin:4px 0 10px;gap:2px}.meter:last-child{margin-bottom:0}.meter i{flex:1;background:#d9e3da}.meter .ink{background:#197965}.stat{font-size:14px}.stat b{font:600 14px ui-monospace,monospace}
+#finding{min-width:0;border-left:1px solid #bfd4c9;padding-left:24px}#finding p{font:17px/1.4 var(--serif);margin:3px 0}
+#finding section+section{margin-top:10px}#finding .lost .kicker{color:var(--color)}
+#finding section>button{font-size:16px;margin-top:2px}
+#finding section>button::after{content:" ↘"}
+#finding .hint{margin-top:3px}#finding small{display:block}
+#finding button{text-align:left;overflow-wrap:anywhere;line-height:1.45}
+#finding summary{font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#finding details button{display:block;margin-top:6px}
+#finding button,.link{padding:0;border:none;background:transparent;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#89afa3;color:var(--green)}
+#dashboard.meaning{grid-template-columns:1.85fr minmax(175px,1fr) 1fr}
+.meaning #finding{border:0;padding:0}.meaning #finding button{max-width:100%}
+.meaning #grade{border:0;border-left:1px solid #bfd4c9;padding-left:16px}
+.meaning #meters .kicker{margin-bottom:5px;color:var(--muted)}.meaning .meter .ink{background:#688279}
+.meaning #finding .lost button{text-decoration-color:#b98172}
+.meaning #finding .lost small{margin-top:5px}
+#list button span:only-child{flex-shrink:1;overflow-wrap:anywhere}
+#limits{margin:9px 0 21px}
+#changes:not(:empty),#warnings:not(:empty){border:1px solid var(--line);border-radius:9px;padding:14px 17px;margin:15px 0}#warnings:not(:empty){background:#fff4db}
+#changes .delta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;border:0;border-radius:0;border-bottom:1px solid var(--line);padding:9px 0;text-align:left;width:100%;background:none}
+.delta span{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#89afa3}.delta b{font:600 13px ui-monospace,monospace;white-space:nowrap;color:var(--color,var(--muted))}
+#grade small{display:block}#grade .rounded{margin-top:5px}
+.columns{display:grid;grid-template-columns:1.08fr 1fr;align-items:start;gap:34px;position:relative}
+#reader{position:sticky;top:12px;border-radius:14px;padding:20px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 13px #16322b06}
+#abstract{font:18px/1.8 var(--serif);margin:12px 0 0;color:#24312f}
+.ok{--color:#116855;--tint:#e1f1e9}.some{--color:#915005;--tint:#fff0cf}.lost{--color:#ab3a32;--tint:#fce4df}.wrong{--color:#812768;--tint:#fae2f3}.unknown{--color:#566970;--tint:#ecf0f1}
+#abstract .inline{cursor:pointer;display:inline;font:inherit;white-space:normal;padding:0;text-align:left;border:0;border-radius:0;background:transparent;text-decoration:underline;text-decoration-color:var(--color);text-underline-offset:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#abstract .inline.lost{text-decoration-style:dashed}#abstract .inline.wrong{text-decoration-style:double}
+.context{--color:#596764;--tint:#e7ebe9}
+#abstract .inline.context{color:var(--color);text-decoration-style:dotted}
+#abstract .inline[aria-pressed=true],#abstract .inline:hover{background:var(--tint);color:var(--color)}
+.legend{margin:8px 0;gap:6px 14px}.legend span,.pill{font-size:13px;font-weight:550;color:var(--color)}
+.pill{display:inline-block;background:var(--tint);border-radius:6px;padding:3px 7px}
+#picker button{padding:5px 8px;min-width:32px}#picker{gap:4px;justify-content:flex-end}
+#idea{border-block:1px solid var(--line);margin:14px 0;padding:13px 0}#idea p{margin-top:5px}#idea .between{margin-bottom:8px}
+#idea .row{gap:5px}.hint{margin-top:6px}
+#summary{font:17px/1.6 var(--serif)}mark{background:#ffe3a8;color:inherit;border-radius:3px}
+#proof{margin-top:14px}#proof p{margin-top:7px}
+#proof blockquote{border-left:3px solid var(--line);padding-left:10px;margin:4px 0 12px;font-size:15px}
+details{margin-top:12px}summary{color:var(--green);font-weight:600}#list button{display:flex;margin:6px 0;width:100%;text-align:left;justify-content:space-between;align-items:center;gap:8px}
+#list button span{flex-shrink:0}#list{margin:12px 0}
+#mobileBack{display:none}footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+dialog{max-width:min(92vw,500px);border:1px solid var(--line);border-radius:14px;padding:22px;color:inherit}dialog::backdrop{background:#092d2980}dialog label,dialog select,textarea{display:block;width:100%;margin:10px 0}textarea{font:14px/1.5 ui-monospace,monospace;border:1px solid var(--line);padding:12px;background:var(--paper);resize:vertical;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px;text-align:left}tr{border-bottom:1px solid var(--line)}
+#changes table{margin:8px 0}.options{gap:5px}
+@media(max-width:940px){body{padding-inline:3%}.columns{gap:20px}#dashboard{gap:14px;padding:16px 14px}#finding{padding-left:14px}#reader{padding:14px}#abstract{font-size:17px}}
+@media(max-width:760px){.columns{display:block}#reader{position:static;margin-top:18px}#mobileBack{display:block;margin-top:16px}#dashboard{grid-template-columns:1fr 1.25fr}#finding{border:0;border-top:1px solid #bfd4c9;padding:12px 0 0;grid-column:1/-1}#grade{border:none}.brand small{display:none}.big{font-size:52px}#grade button{font-size:12px}.denom{font-size:15px;margin-left:3px}#finding p{font-size:17px}#intro{margin:16px 0}.stat,.stat b{font-size:13px}.meter{gap:1px}#paper{scroll-margin:12px}#reader{scroll-margin:10px}}
+@media(max-width:480px){body{padding-inline:14px}.brand{font-size:21px;gap:4px}.brand svg{width:24px}.options button{font-size:12px;padding:6px}#dashboard{gap:12px;padding:12px}#grade .row{gap:4px}.stat{gap:2px}#intro h1{font-size:23px}#print{display:none}#abstract{font-size:17px}td,th{padding-inline:2px;font-size:12px}}
+@media(max-width:760px){#dashboard.meaning{grid-template-columns:1fr 1.15fr}.meaning #finding{border-bottom:1px solid #bfd4c9;padding-bottom:12px}.meaning #grade{border:0;padding:0}.meaning #meters .stat{gap:3px}}
+@media print{.options,button:not(.inline),dialog,#list,#mobileBack,#mobileBack.link{display:none!important}body{padding:0}.columns{display:block}#reader{position:static;box-shadow:none;margin-top:20px}#dashboard{break-inside:avoid}.inline{display:inline}#abstract{font-size:14px}#summary{font-size:14px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{#finding section>button{display:block!important;color:var(--ink);text-decoration:none}#finding section>button::after{content:""}#finding summary{display:none}}
+</style>
+</head><body>
+<header><div class="brand"><svg viewBox="0 0 34 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M13 4H4v22h7l6 3 6-3h7V4h-9M17 2v23M8 10h5m-5 5h5m8-5h5m-5 5h5"/></svg>ReadBack <small>Quick</small></div><div class="options"><button id="lang"></button><button id="print"></button><button id="feedback" class="primary"></button></div></header>
+<main>
+<section id="intro"><div class="kicker" id="prompt"></div><h1 id="title"></h1></section>
+<section id="dashboard"><div id="grade"></div><div id="meters"></div><div id="finding"></div></section>
+<p class="muted" id="limits"></p><section id="warnings"></section><section id="changes"></section>
+<div class="columns">
+<section id="paper" tabindex="-1"><div class="between"><h2 id="abstractHeading"></h2><button id="browse" class="link"></button></div>
+<div id="list" hidden></div><div id="legend" class="row legend"></div><p class="hint" id="help"></p><p id="abstract" lang="en"></p></section>
+<section id="reader" tabindex="-1"><div class="between"><h2 id="reading"></h2><div class="row" id="picker"></div></div><div id="idea"></div><blockquote id="summary" lang="en"></blockquote><div id="proof"></div><button id="mobileBack" class="link"></button></section>
+</div></main>
+<footer></footer>
+<dialog id="modal"><div class="between"><h2 id="feedbackTitle"></h2><button id="close">×</button></div>
+<p class="hint" id="feedbackHelp"></p><label id="question" for="verdict"></label><select id="verdict"></select>
+<label class="row"><input id="stats" type="checkbox"><span id="include"></span></label>
+<textarea id="output" rows="5" readonly></textarea><div class="row"><button id="copy" class="primary"></button><small id="copyState" role="status"></small></div></dialog>
+<script id="data" type="application/json">__RB3_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("data").textContent);
+const {units,display:d,previous}=data;
+const $=id=>document.getElementById(id);
+const make=(tag,cls,...children)=>{
+ const node=document.createElement(tag);node.className=cls;node.append(...children);return node;
+};
+function button(text,click,active,cls=""){
+ const b=make("button",cls,text);b.onclick=click;
+ if(active!==undefined)b.setAttribute("aria-pressed",String(active));
+ return b;
+}
+let zh=data.language==="zh",scale=d.scale,prior=false;
+const t=(en,cn)=>zh?cn:en;
+// Sealed older reports have only diagnostic counts. Never infer their new score.
+const meaning=Number.isInteger(d.conveyed);
+// Only the new protocol carries roles. Historical reports keep every idea.
+const scoped=Number.isInteger(d.excluded);
+const counts=u=>!scoped||u.role==="contribution";
+const included=units.filter(counts);
+const empty=scoped&&!included.length;
+const roleLabel=u=>u.role==="outlook"?t("Outlook · unscored","展望 · 不计分"):t("Background · unscored","背景 · 不计分");
+if(meaning){
+ $("dashboard").classList.add("meaning");
+ $("dashboard").prepend($("finding"));
+}
+const mention=c=>["partial","complete"].includes(c.status);
+const core=c=>mention(c)&&c.sufficient[0];
+const conveyed=c=>c.conveyed===true;
+const countMain=u=>u.readings.filter(conveyed).length;
+const missed=u=>u.readings.every(c=>c.status==="omitted");
+const has=(u,s)=>u.readings.some(c=>c.status===s);
+const priority=meaning?[u=>countMain(u)===0,u=>countMain(u)<3]:[u=>has(u,"error"),u=>has(u,"unknown"),missed,u=>!u.readings.some(core),u=>has(u,"omitted"),u=>has(u,"partial")];
+const focus=[u=>meaning&&u.id===d.lead&&countMain(u)===0,...priority,()=>true]
+ .map(f=>units.findIndex(u=>counts(u)&&f(u))).find(i=>i>=0)??0;
+function first(i){
+ if(!units[i])return 0;
+ const cells=units[i].readings;
+ if(meaning)return Math.max(0,cells.findIndex(c=>!conveyed(c)));
+ return ["error","unknown","omitted","partial"].map(s=>cells.findIndex(c=>c.status===s)).find(j=>j>=0)??0;
+}
+let selected=focus,reading=first(focus);
+const kind=u=>!counts(u)?"context":meaning?["lost","some","some","ok"][countMain(u)]:
+ has(u,"error")?"wrong":has(u,"unknown")?"unknown":missed(u)?"lost":u.readings.every(c=>c.status==="complete")?"ok":"some";
+function tags(){
+ if(meaning)return {ok:t("✓ Conveyed in all three","✓ 三次都传达"),some:t("◐ Conveyed once or twice","◐ 传达一两次"),lost:t("– Conveyed in none","– 三次均未传达"),context:t("··· Unscored ("+d.excluded+")","··· 不计分（"+d.excluded+" 项）")};
+ return {ok:t("✓ Complete in all three","✓ 三次均完整"),some:t("◐ Mixed or partial","◐ 部分传达"),lost:t("– Never mentioned","– 三次未提"),wrong:t("× Misread","× 误读"),unknown:t("? Unresolved","? 待复核")};
+}
+const layers=()=>meaning?[["conveyed",t("Main idea","主要意思")],["covered",t("Topic","话题相关")],["strict",t("Full detail","条件齐全")]]:
+ [["covered",t("Mentioned","提及")],["core",t("Core conveyed","核心传达")],["strict",t("Complete","条件齐全")]];
+const fraction=(x,k)=>x[k]+"/"+x.total;
+const label=u=>zh?u.label:u.text;
+const mark=x=>x.marks[scale]===null?t("Unscored","未计分"):x.marks[scale]+" / "+scale;
+function findings(){
+ const out=$("finding");
+ out.replaceChildren();
+ const present=units.filter(u=>u.readings.every(mention));
+ const clear=present.filter(u=>u.readings.every(core));
+ const lost=units.filter(missed);
+ const varied=units.filter(u=>has(u,"omitted")&&!missed(u)&&!has(u,"error")&&!has(u,"unknown"));
+ const link=u=>{
+  const b=button(meaning&&zh?u.label+" · "+u.text:label(u),()=>pick(units.indexOf(u)),undefined,"link");
+  b.setAttribute("aria-controls","reader");return b;
+ };
+ function group(cls,heading,items){
+  const s=make("section",cls,make("div","kicker",heading));
+  if(items.length)s.append(link(items[0]));
+  if(items.length>1){
+   const n=items.length-1;
+   s.append(make("details","",make("summary","",t("Other ideas ("+n+")","其余 "+n+" 项")), ...items.slice(1).map(link)));
+  }
+  out.append(s);
+ }
+ if(empty){
+  out.append(make("p","",t("No contributions identified for scoring.","未识别出可计分的贡献。")),
+   make("small","",t("Check the abstract and the three summaries below.","可在下方对照摘要与三次复述。")));
+  return;
+ }
+ if(meaning){
+  const absent=included.filter(u=>countMain(u)===0),mixed=included.filter(u=>[1,2].includes(countMain(u)));
+  if(absent.length){
+   const lead=absent.indexOf(units[focus]);
+   if(lead>0)absent.unshift(...absent.splice(lead,1));
+   group("lost",scoped?t("Contributions conveyed in none of the skims · "+absent.length,"三次复述均未传达的贡献 · "+absent.length+" 项"):
+    t("Not conveyed in any skim · "+absent.length,"三次复述都没传达 · "+absent.length+" 项"),absent);
+   out.firstElementChild.append(make("small","",t("A missing idea alone cannot show whether it was understood.","复述没传达这个意思，不代表读者没有理解。")));
+  }else if(mixed.length)group("varied",scoped?t("Contributions conveyed once or twice · "+mixed.length,"仅一两次传达的贡献 · "+mixed.length+" 项"):
+    t("Conveyed once or twice · "+mixed.length,"只有一两次传达 · "+mixed.length+" 项"),mixed);
+  else out.append(make("p","",scoped?t("All three skims conveyed every contribution.","三次复述都传达了全部贡献。"):
+   t("All three skims conveyed every main idea.","三次复述都传达了所有要点。")));
+  return;
+ }
+ if(clear.length===units.length){
+  out.append(make("p","",t("All three skims conveyed the main points.","三次速读都说到了主要内容。")));
+  return;
+ }
+ // Keep fragments visible without treating them as successful explanations.
+ const fragments=present.filter(u=>!u.readings.every(core));
+ if(present.length){
+  const n=present.length;
+  group("kept",t("Mentioned in all three · "+n,"三次速读都提到 · "+n+" 项"),[...clear,...fragments]);
+  if(fragments.length)out.lastElementChild.append(make("small","",t("At least one skim gave only a fragment for "+fragments.length+" of these.","其中 "+fragments.length+" 项至少有一次只提到相关片段。")));
+ }else group("kept",t("No idea was marked as mentioned in all three.","没有要点被判为三次均提及。"),[]);
+ if(lost.length)group("lost",t("Absent from all three · "+lost.length,"三次速读都没提到 · "+lost.length+" 项"),lost);
+ if(varied.length){
+  const heading=t("Mentioned once or twice · "+varied.length,"只在一两次复述中出现 · "+varied.length+" 项");
+  if(!lost.length)group("varied",heading,varied);
+  else out.append(make("details","varied hint",make("summary","",heading),...varied.map(link)));
+ }
+ for(const [status,name] of [["error",t("Misread","出现误读")],["unknown",t("Unresolved","待复核")]]){
+  const items=units.filter(u=>has(u,status));
+  if(items.length)group(status,name+" · "+items.length,items);
+ }
+}
+function overview(){
+ const scored=d.marks[scale]!=null;
+ const switcher=button(t("Use "+(scale===5?10:5)+" pt","换为"+(scale===5?10:5)+"分"),()=>{scale=scale===5?10:5;overview();$("grade").querySelector("button").focus({preventScroll:true})});
+ const grade=$("grade");
+ grade.replaceChildren(make("div","kicker",scoped?t("Contributions conveyed","贡献传达"):meaning?t("Main ideas conveyed","速读 · 要点传达"):t("Skim coverage","速读 · 提及覆盖")),
+  make("div","row",make("strong","big",scored?d.marks[scale]:"—"),make("span","denom","/ "+scale),switcher));
+ const bars=$("meters");bars.replaceChildren();
+ if(empty){
+  switcher.hidden=true;
+  bars.append(make("small","",t("Unscored ideas · "+d.excluded,"不计分要点 · "+d.excluded+" 项")));
+ }else if(meaning){
+  grade.append(make("small","",fraction(d,"conveyed")+t(" conveyed"," 格传达")));
+  if(scoped){
+   const n=included.length;
+   grade.append(make("small","",t(n+(n===1?" contribution":" contributions")+" × 3 skims",n+" 项贡献 × 3 次速读")));
+   if(d.marks[scale]===scale&&d.conveyed<d.total){
+    grade.append(make("small","rounded",t("Rounded up to "+scale+". Some ideas did not come through every time.","满分经过取整，仍有贡献未在每次复述中传达。")));
+   }
+  }
+  bars.append(make("div","kicker",t("Diagnostics only","单独诊断 · 不计分")));
+ }
+ for(const [key,name] of empty?[]:layers()){
+  if(key==="conveyed")continue;
+  const line=make("div","meter");line.setAttribute("aria-hidden","true");
+  for(let i=0;i<d.total;i++)line.append(make("i",i<d[key]?"ink":""));
+  bars.append(make("div","stat",name,make("b","",fraction(d,key))),line);
+ }
+ findings();
+ const gap=d.covered-d.core;
+ $("limits").textContent=scoped?t("One model, three skims. The score rounds the share of contributions conveyed. Background and outlook are excluded. It does not predict acceptance.",
+ "同一模型速读三次，仅按贡献传达的比例计分，四舍五入取整。背景和展望不计分。分数不预测录用。"):
+ meaning?t("Three skims by one model. The score rounds the share of main ideas conveyed. Shared words or a reversed finding earn no credit. No acceptance prediction.",
+ "同一模型速读三次，按传达主要意思的格数占比取整。仅有共同用词或结论方向相反均不计分。分数不预测录用。"):
+ t("Three skims by one model · "+gap+" of "+d.covered+" mentions were fragments. Rounded coverage does not predict acceptance.",
+ "同一模型速读三次 · 提及的 "+d.covered+" 格中有 "+gap+" 格仅为相关片段。分数按提及比例取整，不预测录用。");
+ $("warnings").replaceChildren();
+ if(!scored&&!empty)$("warnings").append(make("b","",meaning?t("Incomplete reading materials. Score withheld.","速读材料不完整，暂不计分。"):t("Score withheld. Check extraction and unresolved items.","取材不全或有待复核项，暂不计分。")));
+ if(data.warnings.length){
+  $("warnings").append(make("details","",make("summary","",t("Extraction notes","取材提示")), ...data.warnings.map(w=>make("p","",w))));
+ }
+ if(!previous||empty)return;
+ const a=previous.display;
+ const table=make("table","");
+ const row=(tag,...values)=>make("tr","",...values.map(v=>make(tag,"",v)));
+ table.append(row("th",t("Same checklist","固定要点"),t("Before","上次"),t("Now","本次"),t("Change","变化")));
+ for(const [key,name] of layers()){
+  const delta=d[key]-a[key];
+  const title=meaning&&key!=="conveyed"?name+t(" · diagnostic"," · 诊断"):name;
+  table.append(row("td",title,fraction(a,key),fraction(d,key),scored&&a.marks[scale]!=null?(delta>0?"+":"")+delta:"—"));
+ }
+ const changes=$("changes");
+ const same=previous.sameInput===true;
+ changes.replaceChildren(make("h3","",(same?t("Same input, new skims","相同输入 · 再读一次"):t("Reread","重读对照"))+"　"+mark(a)+" → "+mark(d)));
+ if(same)changes.append(make("p","hint",t("The paper and reading materials are unchanged. Differences show variation between runs.","原稿和取材均未改动。下列差异来自两次运行的波动。")));
+ if(scoped&&scored&&a.marks[scale]!=null){
+  if(!same)changes.append(make("p","hint",t("Select a contribution to compare both rounds. Counts can vary on repeat reads.","点击贡献查看两轮复述。即使原文未改，传达次数也可能波动。")));
+  const groups=[
+   [1,t("Conveyed more often","传达次数增加"),"ok"],[-1,t("Conveyed less often","传达次数减少"),"lost"],[0,t("Unchanged counts","传达次数不变"),""]
+  ];
+  for(const [sign,heading,tone] of groups){
+   const links=[];
+   units.forEach((u,i)=>{
+    if(!counts(u))return;
+    const before=previous.readings[i].filter(conveyed).length,now=countMain(u);
+    if(Math.sign(now-before)!==sign)return;
+    const b=button(make("span","",label(u)),()=>pick(i),undefined,"delta "+tone);
+    b.append(make("b","",before+"/3 → "+now+"/3"));
+    b.setAttribute("aria-controls","reader");
+    links.push(b);
+   });
+   if(!links.length)continue;
+   const section=make("details","",make("summary","",heading+" · "+links.length),...links);
+   section.open=sign!==0;
+   changes.append(section);
+  }
+  changes.append(make("details","",make("summary","",t("Aggregate counts","汇总数字")),table));
+ }else{
+  changes.append(table,make("p","hint",t("Separate runs can vary. Select an idea to inspect both sets of summaries.","模型复述会波动。点击要点，逐一对照两轮原话。")));
+ }
+}
+function pick(i){
+ selected=i;reading=first(i);prior=false;paper();reader();
+ if(matchMedia("(max-width:760px)").matches)$("reader").focus();
+ else {
+  $("abstract").querySelector(".inline[aria-pressed=true]")?.focus({preventScroll:true});
+  if($("idea").getBoundingClientRect().bottom>innerHeight)$("reader").scrollIntoView({block:"start"});
+ }
+}
+function paper(){
+ $("browse").hidden=!units.length;
+ $("browse").textContent=$("list").hidden?t("All ideas","全部要点"):t("Close list","收起列表");
+ $("browse").setAttribute("aria-expanded",String(!$("list").hidden));
+ $("list").replaceChildren(...units.map((u,i)=>{
+  const info=counts(u)?u.readings.filter(meaning?conveyed:mention).length+"/3":roleLabel(u);
+  return button(make("span","",u.id+" · "+label(u)+"  ("+info+")"),()=>{$("list").hidden=true;pick(i)},selected===i);
+ }));
+ const labels=tags();
+ $("legend").replaceChildren(...Object.keys(labels).filter(key=>units.some(u=>kind(u)===key)).map(key=>make("span",key,labels[key])));
+ const target=$("abstract");target.replaceChildren();
+ // Partition overlapping quotes without duplicating or truncating the paper text.
+ const spans=units.map((u,i)=>{const lo=data.abstract.indexOf(u.quote);return {lo,hi:lo+u.quote.length,i}});
+ const edges=[...new Set([0,data.abstract.length,...spans.flatMap(r=>[r.lo,r.hi])])].sort((a,b)=>a-b);
+ for(let k=1;k<edges.length;k++){
+  const lo=edges[k-1],hi=edges[k],text=data.abstract.slice(lo,hi);
+  const ids=spans.filter(r=>r.lo<=lo&&r.hi>=hi).map(r=>r.i);
+  if(!ids.length){target.append(text);continue}
+  const active=ids.includes(selected),i=active?selected:ids.find(j=>counts(units[j]))??ids[0];
+  const next=ids[(ids.indexOf(i)+1)%ids.length];
+  // Native buttons are atomic boxes in a paragraph and break long quotations onto new lines.
+  const b=make("span","inline "+kind(units[i]),text);
+  b.tabIndex=0;b.setAttribute("role","button");b.setAttribute("aria-pressed",String(active));
+  b.onclick=()=>pick(active?next:i);
+  b.onkeydown=e=>{
+   if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)b.click()}
+  };
+  b.title=ids.map(j=>units[j].id+" · "+label(units[j])+" · "+(counts(units[j])?labels[kind(units[j])]:roleLabel(units[j]))).join("\n");
+  b.setAttribute("aria-label",b.title);b.setAttribute("aria-controls","reader");target.append(b);
+ }
+}
+function reader(){
+ if(!units.length){
+  $("picker").replaceChildren(...data.summaries.map((str,i)=>button("#"+(i+1),()=>{reading=i;reader()},i===reading)));
+  $("summary").textContent=data.summaries[reading];
+  return;
+ }
+ const u=units[selected],cells=prior?previous.readings[selected]:u.readings;
+ const c=cells[reading],complete=c.status==="complete";
+ const state=complete?t("✓ Complete","✓ 条件齐全"):
+  c.status==="partial"?core(c)?t("◆ Core only","◆ 核心传达"):t("◐ Fragment","◐ 仅相关"):
+  c.status==="omitted"?t("– Omitted","– 未提及"):c.status==="error"?t("× Misread","× 误读"):t("? Unresolved","? 待复核");
+ const mainLabel=x=>conveyed(x)?t("✓ Main idea conveyed","✓ 已传达主要意思"):t("– Main idea not conveyed","– 未传达主要意思");
+ $("picker").replaceChildren(...cells.map((x,i)=>{
+  const b=button("#"+(i+1)+(meaning?(conveyed(x)?" ✓":" –"):""),()=>{reading=i;reader();$("picker").children[i].focus({preventScroll:true})},i===reading);
+  b.setAttribute("aria-label",t("Summary ","速读复述 ")+(i+1)+(meaning?" · "+mainLabel(x):""));return b;
+ }));
+ const nav=make("div","row");
+ for(const [step,name] of [[-1,t("Previous idea","上一项")],[1,t("Next idea","下一项")]]){
+  const b=button(step<0?"←":"→",()=>pick(selected+step));b.setAttribute("aria-label",name);b.disabled=!units[selected+step];nav.append(b);
+ }
+ const tone=!counts(u)?"context":meaning?(conveyed(c)?"ok":"lost"):(complete?"ok":c.status==="partial"?"some":c.status==="omitted"?"lost":kind(u));
+ const badge=make("span","pill "+tone,u.id+" · "+(!counts(u)?roleLabel(u):meaning?mainLabel(c):state));
+ const count=[cells.filter(mention).length,cells.filter(core).length,cells.filter(r=>r.status==="complete").length];
+ const tally=meaning?t("Conveyed in "+cells.filter(conveyed).length+"/3 skims","传达 "+cells.filter(conveyed).length+"/3 次"):layers().map(([,v],i)=>v+" "+count[i]+"/3").join(" · ");
+ $("idea").replaceChildren(make("div","between",badge,nav),make("h3","",label(u)),make("p","hint",tally));
+ if(previous)$("idea").append(make("div","row",...[true,false].map(old=>button(old?t("Before","上次"):t("Now","本次"),()=>{prior=old;reader()},prior===old))));
+ if(meaning&&zh)$("idea").append(make("p","muted",u.text));
+ const str=(prior?previous:data).summaries[reading],at=c.quote?str.indexOf(c.quote):-1;
+ if(meaning||at<0)$("summary").textContent=str;
+ else $("summary").replaceChildren(str.slice(0,at),make("mark","",c.quote),str.slice(at+c.quote.length));
+ const proof=$("proof");proof.replaceChildren();
+ if(meaning){
+  proof.append(make("div","kicker",t("Independent diagnostic · excluded from score","独立诊断 · 不计分")),
+   make("p","",state),make("p","muted",t("This separate check looks at wording and conditions. It can differ from the main-idea judgment.","以下引文和条件来自另一轮核对，结论可能与要点传达不同。")));
+  if(c.quote)proof.append(make("blockquote","",c.quote));
+ }
+ if(c.status==="omitted")proof.append(make("p","muted",t("No matching phrase in this summary. Omission alone cannot show misunderstanding.","这次复述中没有对应原话。未提及不代表没有理解。")));
+ if(zh)proof.append(make("p","",c.reason));
+ const check=make("details","",make("summary","",meaning?t("Inspect the diagnostic","查看诊断依据"):t("Check the evidence","查看判定依据")));
+ check.append(make("blockquote","",u.quote));
+ for(const [i,fact] of [u.text,...u.required].entries()){
+  const ok=c.sufficient[i];
+  check.append(make("p","",make("b","",ok?"✓ ":"○ ",i?t("Required","必要条件"):t("Core","核心")), " · "+fact));
+  if(c.evidence[i])check.append(make("blockquote","",c.evidence[i]));
+ }
+ if(u.optional.length)check.append(make("p","muted",t("Optional details · ","补充细节 · ")+u.optional.join(" · ")));
+ if(c.shared?.length)check.append(make("p","muted",t("Overlapping evidence · ","共用引文 · ")+c.shared.join(", ")));
+ proof.append(check);
+}
+function render(){
+ document.documentElement.lang=zh?"zh-CN":"en";
+ $("lang").textContent=t("中文","EN");$("print").textContent=t("Print","打印");$("feedback").textContent=t("Feedback","自愿反馈");
+ $("prompt").textContent=t("How much of your paper survives a skim?","速读之后，哪些要点留了下来？");
+ $("title").textContent=data.title;
+ $("abstractHeading").textContent=t("Your abstract","作者摘要");
+ $("help").textContent=t("Click an underline to inspect the retelling. Click again to cycle through overlapping ideas.","点下划线查看复述，重复点击可切换重叠要点。");
+ $("help").hidden=!units.length;
+ $("reading").textContent=t("What the model wrote","速读复述");
+ $("mobileBack").textContent=t("↑ Back to abstract","↑ 回到摘要");
+ document.querySelector("footer").textContent="ReadBack "+data.version+" · Quick · "+t("The model saw selected sections and exhibit crops. This local report sends no data. Keep it private.","模型读了选定章节和图表截图。离线报告不会发送数据，请妥善保管。");
+ overview();paper();reader();
+}
+// Only fixed choices and explicitly opted-in aggregate integers leave the page via manual copy.
+function preview(){
+ const values=["unset","yes","partly","no","unsure"];
+ const fields=[scoped?"ReadBack Quick v0.3.7":"ReadBack Quick v0.3.6","matches="+values[$("verdict").selectedIndex]];
+ if($("stats").checked){
+  const nums=included.flatMap(u=>u.readings);
+  fields.push((meaning?"main_ideas=":"coverage=")+(d.marks[scale]===null?"withheld":d.marks[scale]+"/"+scale));
+  if(meaning&&!empty)fields.push("conveyed="+fraction(d,"conveyed"));
+  for(const key of ["complete","partial","omitted","error","unknown"])fields.push(key+"="+nums.filter(c=>c.status===key).length);
+ }
+ $("output").value=fields.join(" · ");$("copyState").textContent="";
+}
+function feedback(){
+ $("feedbackTitle").textContent=t("Optional feedback","自愿反馈");
+ $("feedbackHelp").textContent=t("Preview first. Copy only what you want to share. No text from the paper or identifying fields is included. Nothing is sent.","先预览，再决定是否复制。内容不含论文原文、标题、作者或路径。这里不会发送数据。");
+ $("question").textContent=t("Does this match your impression?","结果符合你的直觉吗？");
+ $("verdict").replaceChildren(...[t("Skip","跳过"),t("Yes","符合"),t("Partly","部分符合"),t("No","不符合"),t("Unsure","无法判断")].map(v=>make("option","",v)));
+ $("include").textContent=scoped?t("Include score and contribution counts","附上分数和贡献统计"):t("Include score and aggregate counts","附上分数和各状态的总数");
+ $("stats").checked=false;
+ $("output").setAttribute("aria-label",t("Feedback preview","反馈预览"));
+ $("close").setAttribute("aria-label",t("Close","关闭"));
+ $("copy").textContent=t("Copy text","复制文本");
+ preview();$("modal").showModal();
+}
+$("feedback").onclick=feedback;$("close").onclick=()=>$("modal").close();
+$("verdict").onchange=$("stats").onchange=preview;
+$("copy").onclick=async()=>{
+ preview();
+ try{await navigator.clipboard.writeText($("output").value);$("copyState").textContent=t("Copied","已复制")}
+ catch{$("output").select();$("copyState").textContent=t("Select and copy manually","请手动复制选中的内容")}
+};
+$("browse").onclick=()=>{$("list").hidden=!$("list").hidden;paper()};
+$("lang").onclick=()=>{zh=!zh;render()};$("print").onclick=()=>window.print();
+$("mobileBack").onclick=()=>$("paper").focus();
+render();
+</script></body></html>
