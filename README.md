@@ -93,9 +93,13 @@ The **structure map** connects the problem, approach and findings. Follow the ma
 
 [![Choose a contribution on the left, inspect the highlighted PDF text in the middle, and check each retelling on the right](docs/retellings.png)](docs/retellings.png)
 
+I later used ReadBack on Potemkin too. This time, something else made me pause.
+
 In the abstract, we wrote that a model better at resisting one attack could be more vulnerable to the other. The first two retellings captured only part of that finding. ReadBack flagged the third as “reversed.”
 
 Here’s what the third retelling actually said. Knowing how well a model resisted one attack barely helped predict how well it would resist the other. **What got lost was the trade-off.**
+
+Open a contribution: your intended meaning is on the left, the highlighted source passage is in the PDF in the middle, and the three retellings are on the right. Did the model miss a word, or could the original sentence invite that reading? You can judge for yourself.
 
 ### Compare with similar papers
 
